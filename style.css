@@ -469,3 +469,31 @@ h2 {
     }
 }
 
+
+/* =================================
+   PERSONAL PROFILE IMAGE
+================================= */
+
+.profile-image {
+    display: block;
+    width: min(100%, 375px);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center;
+    border: 1px solid rgba(198, 166, 107, 0.55);
+    box-shadow: 20px 20px 0 rgba(198, 166, 107, 0.08),
+                0 20px 60px rgba(0, 0, 0, 0.35);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.profile-image:hover {
+    transform: translateY(-5px);
+    box-shadow: 24px 24px 0 rgba(198, 166, 107, 0.10),
+                0 25px 70px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 650px) {
+    .profile-image {
+        width: min(100%, 320px);
+    }
+}
