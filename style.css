@@ -1,4 +1,4 @@
-:root{--paper:#f3f6f0;--sage:#cfdcc8;--leaf:#5b7a62;--forest:#22392b;--ink:#2b332d}
+:root{--paper:#f3f6f0;--sage:#cfdcc8;--leaf:#22392b;--forest:#22392b;--ink:#22392b}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font:18px/1.65 "Source Sans 3",Arial,sans-serif}
@@ -36,3 +36,14 @@ nav a.active{font-weight:600;text-decoration:underline}
 .top{position:fixed;right:20px;bottom:20px}
 .top[hidden]{display:none}
 @media(max-width:720px){.menu{display:block;margin-left:auto}nav a{display:none;width:100%;text-align:right}nav.open a{display:block}nav{justify-content:flex-end}}
+/* Effect 1: opening animation */
+@media(prefers-reduced-motion:no-preference){
+.hero>div:first-child>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero>div:first-child>:nth-child(2){animation-delay:.2s}
+.hero>div:first-child>:nth-child(3){animation-delay:.4s}
+.hero>div:first-child>:nth-child(n+4){animation-delay:.6s}
+.photo{animation:reveal 1.3s .2s both,float 5s 1.6s ease-in-out infinite}
+}
+@keyframes rise{from{opacity:0;transform:translateY(45px)}}
+@keyframes reveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes float{50%{translate:0 -14px}}
