@@ -26,3 +26,19 @@ function update() {
 window.addEventListener('scroll', update);
 top_.addEventListener('click', () => window.scrollTo({ top: 0 }));
 update();
+
+// Scroll progress bar and percentage counter
+const bar = document.createElement('div');
+bar.className = 'progress';
+const counter = document.createElement('div');
+counter.className = 'counter';
+document.body.append(bar, counter);
+function progress() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const done = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1;
+  bar.style.transform = `scaleX(${done})`;
+  counter.textContent = `${Math.round(done * 100)}% / 100%`;
+}
+window.addEventListener('scroll', progress);
+window.addEventListener('resize', progress);
+progress();
