@@ -47,3 +47,14 @@ nav a.active{font-weight:600;text-decoration:underline}
 @keyframes rise{from{opacity:0;transform:translateY(45px)}}
 @keyframes reveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
 @keyframes float{50%{translate:0 -14px}}
+/* Effect 2: hover */
+nav{gap:6px}
+nav a{padding:6px 14px;border-radius:8px;transition:background .25s,translate .25s}
+nav a:hover,nav a:focus-visible{background:var(--sage);text-decoration:none;translate:0 -3px}
+.btn{transition:background .25s,color .25s,translate .25s,box-shadow .25s}
+.btn:hover{translate:0 -5px;box-shadow:0 10px 22px rgba(34,57,43,.28)}
+.btn:not(.solid):hover{background:var(--sage)}
+.btn.solid:hover{background:#35583f}
+/* Scroll progress bar and counter */
+.progress{position:fixed;top:0;left:0;height:5px;width:100%;background:var(--forest);transform-origin:left;transform:scaleX(0);z-index:20}
+.counter{position:fixed;left:20px;bottom:20px;z-index:20;background:var(--forest);color:var(--paper);border:1px solid var(--sage);border-radius:20px;padding:6px 14px;font-size:.95rem;font-weight:600;font-variant-numeric:tabular-nums}
