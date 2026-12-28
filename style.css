@@ -68,3 +68,10 @@ nav a:hover,nav a:focus-visible{background:var(--sage);text-decoration:none;tran
 }
 @keyframes hover-float{50%{translate:0 -10px}}
 @keyframes pour{to{stroke-dashoffset:-6}}
+/* 3D hourglass */
+.counter{width:72px;background:radial-gradient(circle at 30% 22%,#fff,var(--paper) 45%,var(--sage));box-shadow:0 14px 28px rgba(34,57,43,.32),inset 0 -6px 12px rgba(34,57,43,.18),inset 0 4px 8px #fff}
+.counter svg{width:42px;height:61px;stroke:none;filter:drop-shadow(3px 5px 3px rgba(34,57,43,.35))}
+.counter .frame{stroke:#48684f;stroke-width:1.2}
+.counter .gloss{stroke:#fff;stroke-width:1.6;opacity:.85}
+@media(prefers-reduced-motion:no-preference){.counter svg{animation:turn 4s ease-in-out infinite}}
+@keyframes turn{0%,100%{transform:perspective(160px) rotateY(-28deg)}50%{transform:perspective(160px) rotateY(28deg)}}
