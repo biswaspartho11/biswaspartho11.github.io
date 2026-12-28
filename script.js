@@ -33,23 +33,31 @@ bar.className = 'progress';
 const counter = document.createElement('div');
 counter.className = 'counter';
 counter.setAttribute('aria-hidden', 'true');
-const glass = 'M6 4H34V9C34 20 23 25 23 30S34 40 34 51V56H6V51C6 40 17 35 17 30S6 20 6 9Z';
-counter.innerHTML = `<svg viewBox="-2 -2 44 64">
+const glass = 'M10 10C3 19 7 27 18.3 31C7 35 3 45 10 54H30C37 45 33 35 21.7 31C33 27 37 19 30 10Z';
+counter.innerHTML = `<svg viewBox="-2 -2 44 68">
 <defs>
-<linearGradient id="wood"><stop offset="0" stop-color="#14251a"/><stop offset=".35" stop-color="#6d9275"/><stop offset="1" stop-color="#1a2e21"/></linearGradient>
-<linearGradient id="grain"><stop offset="0" stop-color="#56754f"/><stop offset=".35" stop-color="#bcd3ae"/><stop offset="1" stop-color="#4c6a46"/></linearGradient>
-<linearGradient id="shine"><stop offset="0" stop-color="#5b7a62" stop-opacity=".45"/><stop offset=".3" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#5b7a62" stop-opacity=".35"/></linearGradient>
+<linearGradient id="wood"><stop offset="0" stop-color="#102016"/><stop offset=".3" stop-color="#6f9678"/><stop offset=".65" stop-color="#2f4d39"/><stop offset="1" stop-color="#0d1a12"/></linearGradient>
+<radialGradient id="lid" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#a5c2aa"/><stop offset="1" stop-color="#27422f"/></radialGradient>
+<radialGradient id="ball" cx=".34" cy=".3" r=".72"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#e3eee0" stop-opacity=".35"/><stop offset="1" stop-color="#3f624a" stop-opacity=".6"/></radialGradient>
+<linearGradient id="grain"><stop offset=".05" stop-color="#3f5c3a"/><stop offset=".35" stop-color="#b9d2aa"/><stop offset=".95" stop-color="#3f5c3a"/></linearGradient>
 <clipPath id="glass"><path d="${glass}"/></clipPath>
 </defs>
-<path d="${glass}" fill="url(#shine)"/>
-<g clip-path="url(#glass)" fill="url(#grain)"><rect class="upper" width="40"/><rect class="lower" width="40"/></g>
-<path class="stream" d="M20 29V55"/>
-<path class="frame" d="${glass}"/>
-<path class="gloss" d="M10 9C10 18 16 23 19 27M10 51C10 44 13 40 16 37"/>
-<g fill="url(#wood)">
-<rect x="1" y="5" width="3.5" height="50" rx="1.7"/><rect x="35.5" y="5" width="3.5" height="50" rx="1.7"/>
-<rect x="-1" y="0" width="42" height="7" rx="3.5"/><rect x="-1" y="53" width="42" height="7" rx="3.5"/>
+<path fill="url(#wood)" d="M0 54V58C0 61 9 63.5 20 63.5S40 61 40 58V54Z"/>
+<ellipse cx="20" cy="54" rx="20" ry="5" fill="url(#lid)"/>
+<rect x="18.8" y="9" width="2.4" height="43" fill="url(#wood)" opacity=".45"/>
+<g clip-path="url(#glass)">
+<rect class="upper" width="40" fill="url(#grain)"/><ellipse class="upper-face" cx="20" rx="15" ry="2.6" fill="#c7dcb9"/>
+<rect class="lower" width="40" fill="url(#grain)"/><ellipse class="lower-face" cx="20" rx="15" ry="2.8" fill="#c7dcb9"/>
 </g>
+<ellipse cx="20" cy="20" rx="14" ry="11.5" fill="url(#ball)" clip-path="url(#glass)"/>
+<ellipse cx="20" cy="42" rx="14" ry="11.5" fill="url(#ball)" clip-path="url(#glass)"/>
+<path class="stream" d="M20 29V52"/>
+<path class="frame" d="${glass}"/>
+<path class="gloss" d="M11 15C9 19 10 23 13 26M11 39C9 43 9 46 11 49"/>
+<rect x="1" y="7" width="4.4" height="46" rx="2" fill="url(#wood)"/>
+<rect x="34.6" y="7" width="4.4" height="46" rx="2" fill="url(#wood)"/>
+<path fill="url(#wood)" d="M0 4V8C0 11 9 13.5 20 13.5S40 11 40 8V4Z"/>
+<ellipse cx="20" cy="4" rx="20" ry="5" fill="url(#lid)"/>
 </svg><span></span>`;
 document.body.append(bar, counter);
 function progress() {
@@ -59,10 +67,16 @@ function progress() {
   counter.querySelector('span').textContent = `${Math.round(done * 100)}%`;
   const upper = counter.querySelector('.upper');
   const lower = counter.querySelector('.lower');
-  upper.setAttribute('y', 8 + 22 * done);
-  upper.setAttribute('height', 22 * (1 - done));
-  lower.setAttribute('y', 56 - 22 * done);
-  lower.setAttribute('height', 22 * done);
+  const top = 14 + 17 * done;
+  const bottom = 55 - 19 * done;
+  upper.setAttribute('y', top);
+  upper.setAttribute('height', Math.max(0, 31 - top));
+  lower.setAttribute('y', bottom);
+  lower.setAttribute('height', 55 - bottom);
+  counter.querySelector('.upper-face').setAttribute('cy', top);
+  counter.querySelector('.lower-face').setAttribute('cy', bottom);
+  counter.querySelector('.upper-face').style.display = done < 1 ? '' : 'none';
+  counter.querySelector('.lower-face').style.display = done > 0 ? '' : 'none';
   counter.classList.toggle('flowing', done > 0 && done < 1);
 }
 window.addEventListener('scroll', progress);
