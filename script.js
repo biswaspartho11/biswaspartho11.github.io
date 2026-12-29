@@ -88,6 +88,6 @@ progress();
 const brand = document.createElement('a');
 brand.className = 'brand';
 brand.href = '#';
-brand.textContent = 'MBP';
+brand.innerHTML = '<img src="assets/images/Profile.jpg" alt=""><span>MBP</span>';
 brand.setAttribute('aria-label', 'Back to the start');
-nav.prepend(brand);
+document.body.prepend(brand);
