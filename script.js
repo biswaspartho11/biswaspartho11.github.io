@@ -83,11 +83,3 @@ function progress() {
 window.addEventListener('scroll', progress);
 window.addEventListener('resize', progress);
 progress();
-
-// Logo in the navigation bar
-const brand = document.createElement('a');
-brand.className = 'brand';
-brand.href = '#';
-brand.innerHTML = '<img src="assets/images/Profile.jpg" alt=""><span>MBP</span>';
-brand.setAttribute('aria-label', 'Back to the start');
-document.body.prepend(brand);
