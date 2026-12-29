@@ -20,6 +20,7 @@ function update() {
   sections.forEach(s => {
     if (s.getBoundingClientRect().top < window.innerHeight / 3) current = '#' + s.id;
   });
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = '#contact';
   links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === current));
   top_.hidden = window.scrollY < 500;
 }
@@ -82,3 +83,11 @@ function progress() {
 window.addEventListener('scroll', progress);
 window.addEventListener('resize', progress);
 progress();
+
+// Logo in the navigation bar
+const brand = document.createElement('a');
+brand.className = 'brand';
+brand.href = '#';
+brand.textContent = 'MBP';
+brand.setAttribute('aria-label', 'Back to the start');
+nav.prepend(brand);
