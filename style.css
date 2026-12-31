@@ -174,3 +174,7 @@ nav.open a{display:block}
 .js .flag-pole.open .flag{transform:none;opacity:1}
 @media(max-width:480px){.sdg-area{flex-wrap:wrap}.sdgs{grid-template-columns:repeat(3,88px)}.sdgs a,.sdgs img{width:88px;height:88px}.flag-pole{margin:8px auto 0}}
 @media(prefers-reduced-motion:reduce){.js .flag{transform:none;opacity:1;transition:none}}
+/* Slightly larger cards, higher heading, flag further right */
+.sdg-area h2{translate:0 -14px;margin-bottom:4px}
+@media(min-width:481px){.sdgs{grid-template-columns:repeat(3,108px)}.sdgs a,.sdgs a:focus-visible,.sdgs img{width:108px;height:108px}}
+@media(min-width:1150px){.flag-pole{translate:40px 0}}
