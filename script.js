@@ -83,3 +83,10 @@ function progress() {
 window.addEventListener('scroll', progress);
 window.addEventListener('resize', progress);
 progress();
+
+// SDG flag folds out every time it scrolls into view
+const pole = document.querySelector('.flag-pole');
+if (pole && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  new IntersectionObserver(([entry]) => pole.classList.toggle('open', entry.isIntersecting), { threshold: 0.5 }).observe(pole);
+}
