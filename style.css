@@ -159,3 +159,18 @@ nav.open a{display:block}
 .sdg-logo img,.sdgs img{display:block;width:100%}
 .sdgs a{padding:0;border:0;border-radius:6px;aspect-ratio:1}
 .sdgs a::before{display:none}
+
+/* Small SDG cards and the fold-out flag */
+.sdg-area{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.sdgs{grid-template-columns:repeat(3,96px);gap:8px}
+.sdgs a,.sdgs a:focus-visible{width:96px;height:96px;box-shadow:none;background:none}
+.sdgs a:hover{box-shadow:0 10px 18px #0005}
+.sdgs img{width:96px;height:96px}
+.flag-pole{flex:none;width:108px;margin-top:-48px;perspective:600px;border-top:6px solid #cfdcc8;border-radius:3px}
+.flag{display:grid;justify-items:center;align-content:start;height:210px;padding-top:44px;background:linear-gradient(100deg,#f1f9ef,#e2f1df 45%,#f4fbf2 60%,#dcecd8);clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%);transform-origin:top}
+.flag img{width:72px;height:72px;transition:scale .3s}
+.flag:hover img{scale:1.12}
+.js .flag{transform:rotateX(-92deg);opacity:0;transition:transform .9s cubic-bezier(.3,1.7,.5,1),opacity .25s}
+.js .flag-pole.open .flag{transform:none;opacity:1}
+@media(max-width:480px){.sdg-area{flex-wrap:wrap}.sdgs{grid-template-columns:repeat(3,88px)}.sdgs a,.sdgs img{width:88px;height:88px}.flag-pole{margin:8px auto 0}}
+@media(prefers-reduced-motion:reduce){.js .flag{transform:none;opacity:1;transition:none}}
