@@ -153,3 +153,9 @@ nav.open a{display:block}
 .sdg-title a{display:grid;place-items:center;width:54px;height:54px;padding:6px;border-radius:50%;background:#fff;transition:scale .3s}
 .sdg-title img{width:100%;height:100%;object-fit:contain}
 .sdg-title a:hover{scale:1.12}
+
+/* Official SDG artwork, shown unaltered */
+.sdg-logo{display:block;max-width:300px;margin:4px 0 14px;padding:10px 14px;background:#fff;border-radius:10px}
+.sdg-logo img,.sdgs img{display:block;width:100%}
+.sdgs a{padding:0;border:0;border-radius:6px;aspect-ratio:1}
+.sdgs a::before{display:none}
