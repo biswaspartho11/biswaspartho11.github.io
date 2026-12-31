@@ -147,3 +147,9 @@ nav.open a{display:block}
 .sdgs a:hover,.sdgs a:focus-visible{translate:0 -7px;scale:1.05;box-shadow:inset 0 1px 0 #ffffffaa,0 16px 28px #0006}
 .sdgs a:hover::after,.sdgs a:focus-visible::after{left:135%;transition:left .65s ease}
 .sdgs a:hover svg{opacity:.65;rotate:-8deg;scale:1.12}
+
+/* SDG colour wheel */
+.sdg-title{display:flex;align-items:center;gap:14px}
+.sdg-title a{display:grid;place-items:center;width:54px;height:54px;padding:6px;border-radius:50%;background:#fff;transition:scale .3s}
+.sdg-title img{width:100%;height:100%;object-fit:contain}
+.sdg-title a:hover{scale:1.12}
